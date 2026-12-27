@@ -129,30 +129,34 @@ The model is deterministic: the same inputs always produce the same score, and e
 
 ## AI provider pool (PIP)
 
-PIP calls provider APIs directly from the browser. `assets/js/config.js` holds the pool:
+**No API key is stored in this repository.** The assistant loads its provider pool at runtime:
 
-```js
-CFG.ai.providers = [
-  { id: 'groq-1', label: 'Groq', kind: 'openai',
-    baseUrl: 'https://api.groq.com/openai/v1/chat/completions',
-    model: 'llama-3.3-70b-versatile', key: 'gsk_…' },
-  { id: 'or-1', label: 'OpenRouter', kind: 'openai',
-    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
-    model: 'meta-llama/llama-3.3-70b-instruct:free', key: 'sk-or-…' },
-  …
-];
+1. `assets/js/config.js` sets `CFG.ai.configUrl` (default `runtime-config.json`, relative to the site root).
+2. On first use PIP fetches that file. If it is missing or empty, the assistant shows a clean "not available in this deployment" state — the rest of the platform is unaffected.
+3. `runtime-config.example.json` documents the shape. A deployment either drops in a `runtime-config.json`, or points `configUrl` at a proxy (for example a Cloudflare Worker) that holds the keys server-side and forwards the request.
+
+```json
+{
+  "providers": [
+    { "id": "proxy-1", "label": "Assistant proxy", "kind": "openai",
+      "baseUrl": "https://your-worker.example.workers.dev/v1/chat/completions",
+      "model": "llama-3.3-70b-versatile", "key": "provided-by-proxy" }
+  ]
+}
 ```
 
-Behaviour:
+Behaviour, whichever pool is loaded:
 
 - One system prompt for every provider (SENTINAL's rules: never claim an authority was notified, tell people to call emergency services for anything happening now, never invent statistics).
 - Keys are tried in rotation. A `429` puts that key on a 60 s cooldown, `401/403` on 30 minutes, `5xx` on 30 s, a timeout on 20 s.
 - If every key is cooling, the panel says so with the number of seconds to wait, and offers a retry.
 - 40 assistant messages per browser session, shown in the panel footer.
 
-### The key exposure you are accepting
+### Why there are no keys in this repository
 
-**A static site cannot hide its API keys.** Every key in `config.js` is downloaded by every visitor and can be read in devtools. That is why the pool only contains free-tier keys created for this demonstration, with no payment method attached. Do not put a paid key or a card-backed key in this file. If a key starts being abused, revoke it at the provider and add a replacement to the pool.
+Earlier in this build the pool lived in `assets/js/config.js`. OpenRouter's secret scanning detected the keys in the public repository and disabled them automatically within minutes, and GitHub's push protection blocks committing provider keys at all. A key committed to a public repo is a dead key.
+
+The two exposed keys have been removed from the working tree and are disabled at the provider. Git history still contains them; they are dead, and they should be treated as burned. The correct place for keys is a small server-side proxy in front of this site — the client is already wired to accept one.
 
 ---
 

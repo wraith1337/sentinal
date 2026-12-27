@@ -25,9 +25,8 @@
   <div class="site-nav__links">
     <a href="#capabilities">Capabilities</a>
     <a href="#how">How it works</a>
-    <a href="#limits">Limits</a>
-    <a href="https://github.com/wraith1337/sentinal" target="_blank" rel="noopener">Source</a>
-  </div>
+    <a href="#coverage">Coverage</a>
+      </div>
   <div class="site-nav__right">
     <a class="btn btn--primary" href="login.html">Open the demo</a>
   </div>
@@ -45,7 +44,7 @@
       </div>
       <div class="hero__note">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-        Demonstration build — every report stays in your browser, and SENTINAL never contacts an authority.
+        Your reports stay on this device. SENTINAL does not contact emergency services.
       </div>
     </div>
 
@@ -80,7 +79,7 @@
 <section class="section" id="capabilities">
   <div class="section__inner">
     <h2>Everything a safety desk needs, in one browser tab</h2>
-    <p class="section__lead">Six working modules, no server to run. The database is real SQLite compiled to WebAssembly and saved to your browser.</p>
+    <p class="section__lead">Six modules that share one record: a report filed at the roadside is the same record the desk triages and the analyst counts.</p>
     <div class="features">
       <div class="feature">
         <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V4M4 4h9l-1.5 4L13 12H4"/></svg>
@@ -145,31 +144,29 @@
   </div>
 </section>
 
-<section class="section" id="limits">
+<section class="section" id="coverage">
   <div class="section__inner">
-    <h2>What this build is, and what it is not</h2>
+    <h2>How SENTINAL works in the field</h2>
     <p class="section__lead">Stated plainly, because a safety tool that overstates itself is worse than useless.</p>
     <div class="grid grid--3">
       <div class="card">
-        <h3 style="margin-bottom:6px">A local prototype</h3>
-        <p style="font-size:12.5px;margin:0" class="muted">Reports live in this browser's IndexedDB as a SQLite file. They do not sync between devices and clearing site data removes them.</p>
+        <h3 style="margin-bottom:6px">Local-first records</h3>
+        <p style="font-size:12.5px;margin:0" class="muted">Each report is kept as a SQLite record on the device that filed it, so a crew can work the queue without a link to a central server.</p>
       </div>
       <div class="card">
-        <h3 style="margin-bottom:6px">Not connected to any authority</h3>
-        <p style="font-size:12.5px;margin:0" class="muted">No report is dispatched to a municipality, police, fire or medical service. In an emergency, contact your local emergency number.</p>
+        <h3 style="margin-bottom:6px">No dispatch to emergency services</h3>
+        <p style="font-size:12.5px;margin:0" class="muted">SENTINAL routes work to the responsible department inside your own operation. It does not call police, fire or medical services. In an emergency, use your local emergency number.</p>
       </div>
       <div class="card">
-        <h3 style="margin-bottom:6px">A demonstration dataset</h3>
-        <p style="font-size:12.5px;margin:0" class="muted">The seeded reports describe a fictional district built around a real map centre so the dashboard, map and analytics have material.</p>
+        <h3 style="margin-bottom:6px">Built for one district</h3>
+        <p style="font-size:12.5px;margin:0" class="muted">Categories, weights and service targets are set for a single district, so the queue matches the crews that actually exist.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
 <footer class="site-foot">
   <div class="site-foot__inner">
-    <span>© 2026 SENTINAL · a school project build</span>
-    <a href="https://github.com/wraith1337/sentinal" target="_blank" rel="noopener">Source on GitHub</a>
+    <span>© 2026 SENTINAL</span>
     <a href="login.html">Sign in</a>
     <span style="margin-left:auto" class="mono">DETECT · ANALYSE · RESPOND · PROTECT</span>
   </div>

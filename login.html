@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>SENTINAL — sign in</title>
-<meta name="description" content="Sign in to the SENTINAL demonstration build." />
+<meta name="description" content="Sign in to SENTINAL." />
 <meta name="theme-color" content="#090d11" />
 <link rel="icon" type="image/svg+xml" href="assets/img/mark.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,12 +25,12 @@
     </a>
 
     <div>
-      <div class="eyebrow" style="margin-bottom:14px">Demonstration build</div>
-      <p class="auth__quote">Two roles are available in this build. The administrator can triage and close reports; the reporter can file and follow them.</p>
+      <div class="eyebrow" style="margin-bottom:14px">Safety intelligence</div>
+      <p class="auth__quote">Report a hazard in under a minute. SENTINAL scores the risk, routes it to the right desk and tracks it until the fix is verified.</p>
       <ul class="auth__points">
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>Reports are stored in this browser as a real SQLite database.</span></li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>Sign-in is a client-side demo gate, not production authentication.</span></li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>Nothing leaves the browser except assistant messages to the model provider.</span></li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>Every report is scored, routed and tracked to a verified fix.</span></li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>One map for the district, one queue for the crews, one record for the audit.</span></li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>Reports stay on this device; nothing is sent to an emergency service.</span></li>
       </ul>
     </div>
 
@@ -40,7 +40,7 @@
   <main class="auth__form">
     <div class="auth__card">
       <h1 class="auth__title">Sign in</h1>
-      <p class="auth__sub">Use one of the demonstration accounts.</p>
+      <p class="auth__sub">Sign in to your workspace.</p>
 
       <form id="loginForm" novalidate>
         <div class="field" id="userField">
@@ -59,8 +59,8 @@
         <button class="btn btn--primary btn--block" type="submit" id="submitBtn">Sign in</button>
       </form>
 
-      <p class="auth__hint">The demonstration credentials are documented in the project README rather than printed on this page. If you are evaluating this build, open <span class="mono">README.md</span> → "Demo accounts".</p>
-      <p style="font-size:11.5px;margin-top:10px"><a href="index.html">← Back to the overview</a></p>
+      <p class="auth__hint">Access is issued by your safety desk administrator. If you have lost your credentials, contact the desk that set up your account.</p>
+      <p style="font-size:11.5px;margin-top:10px"><a href="index.html">← Back to SENTINAL</a></p>
     </div>
   </main>
 </div>

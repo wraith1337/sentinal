@@ -47,6 +47,31 @@ const PIP = (function () {
     return (CFG.ai.providers || []).filter(function (p) { return p && p.key && p.baseUrl && p.model; });
   }
 
+  let configLoaded = false;
+
+  /**
+   * Load the provider pool at runtime. Nothing is compiled into the bundle:
+   * a deployment drops in runtime-config.json (or a proxy URL), and the
+   * assistant works from whatever that returns.
+   */
+  async function loadRuntimeConfig() {
+    if (configLoaded) return providerList();
+    configLoaded = true;
+    if (providerList().length) return providerList();
+    if (!CFG.ai.configUrl) return [];
+    try {
+      const res = await fetch(CFG.ai.configUrl, { cache: 'no-store' });
+      if (!res.ok) return [];
+      const cfg = await res.json();
+      const list = Array.isArray(cfg.providers) ? cfg.providers : [];
+      CFG.ai.providers = list.filter(function (p) { return p && p.key && p.baseUrl && p.model; });
+      if (cfg.systemPrompt) CFG.ai.systemPrompt = cfg.systemPrompt;
+    } catch (err) {
+      console.info('[SENTINAL] no runtime assistant config:', err.message);
+    }
+    return providerList();
+  }
+
   function readyProviders() {
     return providerList().filter(function (p) { return !isCooling(p.id); });
   }
@@ -108,9 +133,10 @@ const PIP = (function () {
    * user-facing message.
    */
   async function complete(messages) {
+    await loadRuntimeConfig();
     const pool = readyProviders();
     if (!providerList().length) {
-      const err = new Error('No AI keys are configured in this build. Add free-tier keys to assets/js/config.js (see the README section "AI provider pool").');
+      const err = new Error('The assistant is not available in this deployment right now. You can still file, track and analyse reports without it.');
       err.kind = 'nokey';
       throw err;
     }
@@ -206,7 +232,7 @@ const PIP = (function () {
       '<textarea class="textarea" id="pipInput" rows="1" placeholder="Ask about a report, a score or the statistics…" aria-label="Message PIP"></textarea>' +
       '<button class="btn btn--primary btn--icon" type="submit" id="pipSend" aria-label="Send">' + UI.icon('arrow') + '</button>' +
       '</form>' +
-      '<div class="pip-foot"><span>Prototype assistant — SENTINAL never contacts authorities.</span><span id="pipCounter">0/' + CFG.ai.sessionCallCap + '</span></div>';
+      '<div class="pip-foot"><span>SENTINAL never contacts emergency services.</span><span id="pipCounter">0/' + CFG.ai.sessionCallCap + '</span></div>';
     document.body.appendChild(panel);
 
     log = panel.querySelector('#pipLog');
@@ -237,6 +263,10 @@ const PIP = (function () {
     renderChips();
     updateCounter();
     updateStatus();
+    loadRuntimeConfig().then(function (list) {
+      updateStatus();
+      if (!list.length) setUnavailable();
+    });
 
     if (sessionStorage.getItem(OPEN_KEY) === '1') setOpen(true);
     loadHistory();
@@ -269,6 +299,18 @@ const PIP = (function () {
     const ready = readyProviders().length;
     if (!total) el.textContent = 'no keys configured';
     else el.textContent = ready + ' of ' + total + ' keys ready';
+  }
+
+  function setUnavailable() {
+    if (!panel) return;
+    const input = panel.querySelector('#pipInput');
+    const sendBtn = panel.querySelector('#pipSend');
+    input.disabled = true;
+    input.placeholder = 'Assistant unavailable in this deployment';
+    sendBtn.disabled = true;
+    panel.querySelector('#pipChips').innerHTML = '<span class="muted" style="font-size:11.5px">The assistant endpoint is not configured here. Reports, the map, the tracker and analytics all work normally.</span>';
+    log.innerHTML = '';
+    bubble('pip', 'The assistant is not available in this deployment right now. Everything else works: file a report, follow it on the map and in the tracker, and read the analytics.');
   }
 
   function setOpen(open) {

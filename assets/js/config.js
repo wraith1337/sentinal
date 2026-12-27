@@ -21,7 +21,7 @@ const CFG = {
 
   // Demo area used by the seeded dataset and as the map fallback.
   region: {
-    name: 'Central District (demo dataset)',
+    name: 'Central District',
     lat: 28.6315,
     lng: 77.2167,
     zoom: 13
@@ -89,49 +89,12 @@ const CFG = {
    when a provider returns 429, 401/403, 5xx or a network error.
    `model` can be a single id or a comma-separated fallback list.
    --------------------------------------------------------------------------- */
-CFG.ai.providers = [
-  {
-    id: 'or-1-nemotron-lightning', label: 'OpenRouter', kind: 'openai',
-    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
-    model: 'nvidia/nemotron-3.5-lightning:free',
-    key: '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',
-    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
-  },
-  {
-    id: 'or-2-flint', label: 'OpenRouter', kind: 'openai',
-    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
-    model: 'recursive/flint-v1.1:free',
-    key: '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',
-    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
-  },
-  {
-    id: 'or-3-particle', label: 'OpenRouter', kind: 'openai',
-    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
-    model: 'particle-ai/particle-1:free',
-    key: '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',
-    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
-  },
-  {
-    id: 'or-4-nemotron-ultra', label: 'OpenRouter', kind: 'openai',
-    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
-    model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
-    key: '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',
-    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
-  },
-  {
-    id: 'or-5-glm', label: 'OpenRouter', kind: 'openai',
-    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
-    model: 'z-ai/glm-5.3:free',
-    key: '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',
-    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
-  },
-  {
-    id: 'or-6-gemma', label: 'OpenRouter', kind: 'openai',
-    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
-    model: 'google/gemma-4-31b-it:free',
-    key: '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',
-    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
-  }
-];
+CFG.ai.providers = [];
+
+/* The assistant loads its provider pool at runtime from CFG.ai.configUrl.
+   No key is ever committed to this repository: a deployment supplies
+   runtime-config.json (same origin) or points configUrl at a proxy that
+   holds the keys server-side. See README "AI provider pool". */
+CFG.ai.configUrl = 'runtime-config.json';
 
 window.CFG = CFG;

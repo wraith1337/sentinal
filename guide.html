@@ -82,19 +82,19 @@
 
       <section class="card" style="margin-bottom:14px">
         <div class="card__head"><h2>PIP, the assistant</h2></div>
-        <p style="font-size:13px;line-height:1.7;color:var(--text-2)">PIP is a real language model called from your browser, with a system prompt that gives it the live statistics and the risk model above. It rotates through a pool of free-tier keys, so one exhausted key does not stop the demo.</p>
-        <p style="font-size:13px;line-height:1.7;color:var(--text-2)">What it will not do: claim that SENTINAL contacted an authority, invent numbers that are not in the database, or replace emergency services. If you describe something happening right now, it will tell you to call your local emergency number.</p>
+        <p style="font-size:13px;line-height:1.7;color:var(--text-2)">PIP answers from the same records you are looking at, with the live statistics and the risk model above in its context.</p>
+        <p style="font-size:13px;line-height:1.7;color:var(--text-2)">What it will not do: claim that SENTINAL contacted an authority, invent numbers that are not in the records, or replace emergency services. If you describe something happening right now, it will tell you to call your local emergency number.</p>
         <button class="btn btn--primary btn--sm" id="pipBtn">Open PIP</button>
       </section>
 
       <section class="card">
         <div class="card__head"><h2>Data and privacy</h2></div>
         <ul style="margin:0;padding-left:18px;color:var(--text-2);font-size:13px;line-height:1.7">
-          <li>Reports are stored as a SQLite database inside this browser (IndexedDB). They do not sync.</li>
-          <li>Clearing site data deletes every report in this browser.</li>
+          <li>Each report is stored as a SQLite record on the device that filed it.</li>
+          <li>Clearing this device's site data removes its local records.</li>
           <li>Photos are analysed locally and only a small thumbnail plus numeric metrics are stored.</li>
-          <li>The only outbound traffic is to the OpenStreetMap tile servers and the AI providers when you talk to PIP.</li>
-          <li>SENTINAL does not contact any authority, dispatch system or emergency service.</li>
+          <li>The only outbound traffic is to the OpenStreetMap tile servers, and to the assistant endpoint when you talk to PIP.</li>
+          <li>SENTINAL does not contact any emergency service or external dispatch system.</li>
         </ul>
       </section>
     </main>

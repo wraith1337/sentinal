@@ -1,0 +1,13 @@
+{
+  "_comment": "Copy to runtime-config.json in the deployment (next to index.html), or point CFG.ai.configUrl at a proxy. Never commit a real provider key to the repository.",
+  "providers": [
+    {
+      "id": "proxy-1",
+      "label": "Assistant proxy",
+      "kind": "openai",
+      "baseUrl": "https://your-worker.example.workers.dev/v1/chat/completions",
+      "model": "llama-3.3-70b-versatile",
+      "key": "provided-by-proxy"
+    }
+  ]
+}
