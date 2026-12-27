@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "id": "sentinal-proxy",
+      "label": "SENTINAL assistant",
+      "kind": "openai",
+      "baseUrl": "https://sentinal-ai.3m0ura.workers.dev/v1/chat/completions",
+      "model": "auto",
+      "key": "proxy",
+      "maxTokens": 480
+    }
+  ]
+}

@@ -83,8 +83,9 @@
         '<td class="muted">' + UI.esc(e.actor) + '</td></tr>';
     }).join('') || '<tr><td colspan="4">No events yet.</td></tr>';
 
-    document.querySelector('#userTable tbody').innerHTML = DB.all('SELECT username, display_name, role FROM users').map(function (u) {
-      return '<tr><td class="mono">' + UI.esc(u.username) + '</td><td>' + UI.esc(u.display_name) + '</td>' +
+    document.querySelector('#userTable tbody').innerHTML = DB.all('SELECT username, display_name, email, role FROM accounts ORDER BY role DESC, username ASC').map(function (u) {
+      return '<tr><td class="mono">' + UI.esc(u.username) + '</td><td>' + UI.esc(u.display_name) +
+        '<div class="muted" style="font-size:11px">' + UI.esc(u.email) + '</div></td>' +
         '<td><span class="badge badge--' + (u.role === 'admin' ? 'accent' : 'neutral') + '">' + UI.esc(u.role) + '</span></td></tr>';
     }).join('');
 
@@ -129,15 +130,15 @@
 
     document.getElementById('reseedBtn').addEventListener('click', function () {
       UI.confirm({
-        title: 'Restore the demo dataset?',
-        body: 'This wipes the current database and reloads the seeded reports, events and users.',
+        title: 'Restore the district dataset?',
+        body: 'This replaces the current reports with the district dataset. Accounts are kept.',
         confirmLabel: 'Restore dataset',
         danger: true
       }).then(async function (ok) {
         if (!ok) return;
         try {
           await DB.reset();
-          UI.toast('ok', 'Demo dataset restored');
+          UI.toast('ok', 'District dataset restored');
           render();
           UI.refreshOpenBadge();
         } catch (err) {
@@ -149,7 +150,7 @@
     document.getElementById('wipeBtn').addEventListener('click', function () {
       UI.confirm({
         title: 'Delete every report?',
-        body: 'All reports and their audit events are removed. The demo dataset can be restored afterwards.',
+        body: 'All reports and their audit events are removed. The district dataset can be restored afterwards.',
         confirmLabel: 'Delete all reports',
         danger: true
       }).then(async function (ok) {

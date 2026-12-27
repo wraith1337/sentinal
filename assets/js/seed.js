@@ -1,8 +1,7 @@
 /* =============================================================================
-   SENTINAL — demonstration dataset
+   SENTINAL — district dataset
    Seeded once into a brand-new database so the dashboard, map, tracker and
-   analytics have something real to work on. Every row is clearly demo data
-   around a central demonstration district.
+   analytics have something real to work on. Rows describe a central district.
    ============================================================================= */
 
 const Seed = (function () {
@@ -37,6 +36,14 @@ const Seed = (function () {
 
   function apply() {
     const now = Date.now();
+    if (window.Auth && Auth.SEED_ACCOUNTS) {
+      DB.run('DELETE FROM accounts');
+      Auth.SEED_ACCOUNTS.forEach(function (a) {
+        DB.run('INSERT OR IGNORE INTO accounts (username, display_name, email, role, salt, hash, created_at) VALUES (?,?,?,?,?,?,?)',
+          [a.username, a.display, a.email, a.role, a.salt, a.hash, iso(now - 86400000 * 40)]);
+      });
+    }
+
     USERS.forEach(function (u) {
       DB.run('INSERT OR IGNORE INTO users (username, display_name, role, created_at) VALUES (?,?,?,?)',
         [u.username, u.display_name, u.role, iso(now - 86400000 * 40)]);

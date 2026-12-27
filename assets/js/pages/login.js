@@ -43,7 +43,7 @@
     const username = document.getElementById('username').value.trim();
     const password = document.getElementById('password').value;
 
-    if (!username) return setError(userField, 'Enter your username.');
+    if (!username) return setError(userField, 'Enter your username or email.');
     if (!password) return setError(passField, 'Enter your password.');
 
     UI.setBusy(btn, true, 'Signing in…');

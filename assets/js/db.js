@@ -27,6 +27,16 @@ const DB = (function () {
       role TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS accounts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      username TEXT UNIQUE NOT NULL,
+      display_name TEXT NOT NULL,
+      email TEXT UNIQUE NOT NULL,
+      role TEXT NOT NULL,
+      salt TEXT NOT NULL,
+      hash TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS reports (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       ref TEXT UNIQUE NOT NULL,
@@ -193,7 +203,10 @@ const DB = (function () {
       db.run("INSERT INTO meta (key, value) VALUES ('schema_version', ?)", [String(SCHEMA_VERSION)]);
     }
 
-    // Seed the demonstration dataset once, on a brand-new database.
+    // Accounts that ship with the deployment (documented in README.md).
+    if (window.Auth && Auth.ensureAccounts) Auth.ensureAccounts();
+
+    // Seed the district dataset once, on a brand-new database.
     const seeded = scalar("SELECT value FROM meta WHERE key = 'seeded'");
     if (!seeded && window.Seed) {
       Seed.apply();
@@ -212,7 +225,7 @@ const DB = (function () {
   /* -------------------------------------------------------------------- admin */
 
   async function reset() {
-    db.run('DROP TABLE IF EXISTS report_events; DROP TABLE IF EXISTS reports; DROP TABLE IF EXISTS pip_messages; DROP TABLE IF EXISTS users; DROP TABLE IF EXISTS meta;');
+    db.run('DROP TABLE IF EXISTS report_events; DROP TABLE IF EXISTS reports; DROP TABLE IF EXISTS pip_messages; DROP TABLE IF EXISTS users; DROP TABLE IF EXISTS accounts; DROP TABLE IF EXISTS meta;');
     db.run(SCHEMA);
     db.run("INSERT INTO meta (key, value) VALUES ('schema_version', ?)", [String(SCHEMA_VERSION)]);
     Seed.apply();

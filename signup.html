@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SENTINAL — create an account</title>
+<meta name="description" content="Create a SENTINAL account." />
+<meta name="theme-color" content="#090d11" />
+<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/sentinal.css" />
+</head>
+<body>
+
+<div class="auth">
+  <aside class="auth__aside">
+    <a class="brand" href="index.html" style="padding:0">
+      <svg class="brand__mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.5 20.5 6v6.2c0 4.9-3.5 8.6-8.5 9.8-5-1.2-8.5-4.9-8.5-9.8V6L12 2.5z" stroke="#2ecc8f" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M8.4 12.2l2.6 2.6 4.8-5" stroke="#e7eef5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><span class="brand__name">SENTINAL</span><span class="brand__sub">Safety intelligence</span></span>
+    </a>
+
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px">District safety operations</div>
+      <p class="auth__quote">One account keeps your reports, their scores and their progress in one place.</p>
+      <ul class="auth__points">
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>File a hazard report in under a minute.</span></li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>Follow every report through triage to a verified fix.</span></li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>Your password is stored as a salted PBKDF2 hash, never in plain text.</span></li>
+      </ul>
+    </div>
+
+    <div style="font-size:11.5px;color:var(--faint)" class="mono">DETECT · ANALYSE · RESPOND · PROTECT</div>
+  </aside>
+
+  <main class="auth__form">
+    <div class="auth__card">
+      <h1 class="auth__title">Create an account</h1>
+      <p class="auth__sub">It takes about twenty seconds.</p>
+
+      <form id="signupForm" novalidate>
+        <div class="field" id="nameField">
+          <label class="field__label" for="name">Full name</label>
+          <input class="input" id="name" name="name" autocomplete="name" placeholder="Who is filing reports" />
+          <div class="field__error"></div>
+        </div>
+
+        <div class="field" id="emailField">
+          <label class="field__label" for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" />
+          <div class="field__error"></div>
+        </div>
+
+        <div class="field" id="usernameField">
+          <label class="field__label" for="username">Username</label>
+          <input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="3-20 letters, numbers or underscores" />
+          <div class="field__error"></div>
+        </div>
+
+        <div class="field" id="passwordField">
+          <label class="field__label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
+          <div class="field__hint">Stored as a salted PBKDF2-SHA-256 hash in this device's database.</div>
+          <div class="field__error"></div>
+        </div>
+
+        <div class="field" id="confirmField">
+          <label class="field__label" for="confirm">Confirm password</label>
+          <input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Type it again" />
+          <div class="field__error"></div>
+        </div>
+
+        <div id="formAlert" class="badge badge--critical" style="display:none;margin-bottom:14px;padding:7px 10px;border-radius:6px;font-weight:500"></div>
+
+        <button class="btn btn--primary btn--block" type="submit" id="submitBtn">Create account</button>
+      </form>
+
+      <p class="auth__hint">Already have an account? <a href="login.html">Sign in</a>.</p>
+    </div>
+  </main>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="assets/vendor/sql-wasm.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/risk.js"></script>
+<script src="assets/js/vision.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/reports.js"></script>
+<script src="assets/js/pages/signup.js"></script>
+</body>
+</html>

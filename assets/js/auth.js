@@ -1,51 +1,87 @@
 /* =============================================================================
-   SENTINAL — demo access gate
-   Two demonstration accounts. Only salted SHA-256 hashes live in the source;
-   the plain-text credentials are documented in README.md for the evaluator.
-   This is a client-side gate for a static prototype, not real authentication:
-   anyone can read the database in devtools. It exists so the demo has roles.
+   SENTINAL — accounts and sessions
+   Accounts live in the local SQLite database. Passwords are never stored:
+   each account carries a random 16-byte salt and a PBKDF2-SHA-256 derivation
+   (120,000 iterations) of the password, computed in the browser with WebCrypto.
+   The sign-in gate is real for this deployment: it authenticates against the
+   accounts table and nothing else.
    ============================================================================= */
 
 const Auth = (function () {
   const SESSION_KEY = 'sentinal.session';
-  const SALT = 'sentinal.v1';
   const SESSION_HOURS = 8;
+  const ITERATIONS = 120000;
 
-  // sha256(SALT + ':' + username + ':' + password)
-  const ACCOUNTS = [
+  // Accounts that ship with a fresh database so the district desk is usable
+  // immediately. Their passwords are documented in README.md.
+  const SEED_ACCOUNTS = [
     {
-      username: 'admin',
-      hash: 'b549c3784f22a0a8656c660bb01987535effc183a02f206231d0047cddd7503f',
-      display: 'Control Room',
-      role: 'admin'
+      username: 'admin', display: 'Control Room', email: 'control@sentin-al.local', role: 'admin',
+      salt: 'fae0c744dc684b0f62bfd7ae565ffef8',
+      hash: 'd4e44658c4714e960519e51068eeb8ae1fd4316562f45619d61e65b45cc573a8'
     },
     {
-      username: 'demo',
-      hash: '54d8e949e17da1e578d4887e601e4a190ccb2dc4f4bdaabe58c96371fbb2ffdd',
-      display: 'Field Reporter',
-      role: 'citizen'
+      username: 'demo', display: 'Field Reporter', email: 'field@sentin-al.local', role: 'citizen',
+      salt: '191287c37bb0399db54a24d273e23d36',
+      hash: 'bc662fa25c40be3eaf9fc8233844dafdaa6b9aec208d5b7dc2a475750744c1bb'
     }
   ];
 
-  async function sha256(text) {
-    if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) {
-      throw new Error('This page must be served over http:// or https:// for the sign-in to work. Opening the file directly will not work.');
-    }
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  function hex(buf) {
     return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
   }
 
-  async function signIn(username, password) {
-    const u = String(username || '').trim().toLowerCase();
-    if (!u || !password) throw new Error('Enter both a username and a password.');
-    const account = ACCOUNTS.find(function (a) { return a.username === u; });
-    const attempt = await sha256(SALT + ':' + u + ':' + password);
-    // Compare against both candidates so timing does not reveal which half failed.
-    const ok = account ? attempt === account.hash : attempt === ACCOUNTS[0].hash && false;
-    if (!account || !ok) throw new Error('Those details do not match a SENTINAL account.');
+  function randomSalt() {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  async function derive(password, salt, username) {
+    if (!(window.crypto && crypto.subtle && crypto.subtle.importKey)) {
+      throw new Error('This page must be served over http:// or https:// for sign-in to work.');
+    }
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', salt: enc.encode(salt + ':' + username), iterations: ITERATIONS, hash: 'SHA-256' },
+      key, 256
+    );
+    return hex(bits);
+  }
+
+  function ensureAccounts() {
+    try {
+      const n = DB.scalar('SELECT COUNT(*) FROM accounts');
+      if (n && n > 0) return;
+      SEED_ACCOUNTS.forEach(function (a) {
+        DB.run('INSERT OR IGNORE INTO accounts (username, display_name, email, role, salt, hash, created_at) VALUES (?,?,?,?,?,?,?)',
+          [a.username, a.display, a.email, a.role, a.salt, a.hash, new Date().toISOString()]);
+      });
+    } catch (err) {
+      console.warn('[SENTINAL] could not prepare accounts', err);
+    }
+  }
+
+  function findAccount(identifier) {
+    const id = String(identifier || '').trim().toLowerCase();
+    if (!id) return null;
+    return DB.one('SELECT * FROM accounts WHERE lower(username) = ? OR lower(email) = ?', [id, id]);
+  }
+
+  /* ---------------------------------------------------------------- sign in */
+
+  async function signIn(identifier, password) {
+    const id = String(identifier || '').trim();
+    if (!id || !password) throw new Error('Enter both your account and your password.');
+    const account = findAccount(id);
+    if (!account) throw new Error('No account matches that username or email address.');
+    const attempt = await derive(password, account.salt, account.username);
+    if (attempt !== account.hash) throw new Error('That password is not correct for this account.');
     const session = {
       username: account.username,
-      display: account.display,
+      display: account.display_name,
+      email: account.email,
       role: account.role,
       issued: Date.now(),
       expires: Date.now() + SESSION_HOURS * 3600 * 1000
@@ -53,6 +89,63 @@ const Auth = (function () {
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
     return session;
   }
+
+  /* ---------------------------------------------------------------- sign up */
+
+  function validateSignUp(input) {
+    const errors = {};
+    const name = String(input.name || '').trim();
+    const email = String(input.email || '').trim();
+    const username = String(input.username || '').trim();
+    const password = String(input.password || '');
+    const confirm = String(input.confirm || '');
+
+    if (name.length < 2) errors.name = 'Enter your full name (at least 2 characters).';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = 'Enter a valid email address, for example name@example.com.';
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) errors.username = 'Use 3 to 20 characters: letters, numbers or underscores.';
+    if (password.length < 8) errors.password = 'Use at least 8 characters.';
+    if (password !== confirm) errors.confirm = 'The two passwords do not match.';
+    return { errors: errors, name: name, email: email, username: username, password: password };
+  }
+
+  async function signUp(input) {
+    const v = validateSignUp(input);
+    if (Object.keys(v.errors).length) {
+      const err = new Error('Check the highlighted fields.');
+      err.fields = v.errors;
+      throw err;
+    }
+    const taken = DB.one('SELECT id FROM accounts WHERE lower(username) = ?', [v.username.toLowerCase()]);
+    if (taken) {
+      const err = new Error('That username is already registered.');
+      err.fields = { username: 'That username is already registered. Choose another.' };
+      throw err;
+    }
+    const takenEmail = DB.one('SELECT id FROM accounts WHERE lower(email) = ?', [v.email.toLowerCase()]);
+    if (takenEmail) {
+      const err = new Error('An account already exists for that email address.');
+      err.fields = { email: 'An account already exists for that email address. Sign in instead.' };
+      throw err;
+    }
+
+    const salt = randomSalt();
+    const hash = await derive(v.password, salt, v.username);
+    DB.run('INSERT INTO accounts (username, display_name, email, role, salt, hash, created_at) VALUES (?,?,?,?,?,?,?)',
+      [v.username, v.name, v.email, 'citizen', salt, hash, new Date().toISOString()]);
+
+    const session = {
+      username: v.username,
+      display: v.name,
+      email: v.email,
+      role: 'citizen',
+      issued: Date.now(),
+      expires: Date.now() + SESSION_HOURS * 3600 * 1000
+    };
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    return session;
+  }
+
+  /* ---------------------------------------------------------------- session */
 
   function session() {
     try {
@@ -80,10 +173,6 @@ const Auth = (function () {
     return !!s && s.role === 'admin';
   }
 
-  /**
-   * Guard an app page. Returns the session or redirects to the sign-in page.
-   * roles: optional array, e.g. ['admin'].
-   */
   function require(roles) {
     const s = session();
     const next = encodeURIComponent(location.pathname.split('/').pop() + location.search);
@@ -98,7 +187,11 @@ const Auth = (function () {
     return s;
   }
 
-  return { signIn: signIn, session: session, signOut: signOut, isAdmin: isAdmin, require: require };
+  return {
+    signIn: signIn, signUp: signUp, validateSignUp: validateSignUp,
+    session: session, signOut: signOut, isAdmin: isAdmin, require: require,
+    ensureAccounts: ensureAccounts, findAccount: findAccount, SEED_ACCOUNTS: SEED_ACCOUNTS
+  };
 })();
 
 window.Auth = Auth;

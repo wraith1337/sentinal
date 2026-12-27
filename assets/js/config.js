@@ -2,11 +2,10 @@
    SENTINAL — runtime configuration
    -----------------------------------------------------------------------------
    SECURITY NOTE (read before publishing):
-   SENTINAL is a static site. Every value in this file, including the AI keys
-   below, is downloaded by the browser and therefore public. The keys are
-   free-tier keys created for this demonstration only, and they are pooled so a
-   single exhausted key does not break the assistant. Do not put a paid key, a
-   card-backed key, or any key you would not publish in this file.
+   SENTINAL is a static site: every value in this file is downloaded by the
+   browser and is therefore public. No provider key belongs here. The assistant
+   loads its endpoint from CFG.ai.configUrl at runtime and the provider keys
+   stay server-side in that proxy.
    ============================================================================= */
 
 const CFG = {
@@ -76,7 +75,7 @@ const CFG = {
       '1. SENTINAL is a local prototype. It does not dispatch crews and it does not notify police, fire, medical or any authority. Never claim or imply that a report reached any authority or emergency service.',
       '2. If someone describes an emergency happening now (fire, injury, live electrical contact, gas leak, someone trapped), tell them to contact local emergency services immediately and do not imply SENTINAL can help faster.',
       '3. Use only the SENTINAL context you are given (the live statistics, the risk model explanation and the report fields). If the context does not contain the answer, say so plainly instead of inventing numbers, agencies, phone numbers or timelines.',
-      '4. You do not know the user\'s real city. The seeded dataset is a demonstration dataset for a central district; say so when location matters.',
+      '4. You do not know the user\'s real city. The records describe a central district; say so when location matters.',
       '5. Be concise and practical: two to five short sentences, or a short list. No filler, no apologies, no repeating the question.',
       '6. You can explain the risk score factors, suggest how to write a stronger report, explain statuses and SLAs, and summarise the statistics you were given.'
     ].join('\n')

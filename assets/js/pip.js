@@ -112,8 +112,10 @@ const PIP = (function () {
         const j = await res.json();
         detail = (j.error && (j.error.message || j.error)) || j.message || '';
       } catch (e) { /* body was not JSON */ }
-      const err = new Error('HTTP ' + res.status + (detail ? ': ' + String(detail).slice(0, 220) : ''));
+      const friendly = /busy|try again|rate|quota|capacity/i.test(String(detail)) ? String(detail).slice(0, 240) : '';
+      const err = new Error(friendly || ('HTTP ' + res.status + (detail ? ': ' + String(detail).slice(0, 220) : '')));
       err.status = res.status;
+      err.friendly = friendly;
       err.kind = res.status === 429 ? 'rate' : (res.status === 401 || res.status === 403 ? 'auth' : (res.status >= 500 ? 'server' : 'request'));
       throw err;
     }
@@ -167,8 +169,13 @@ const PIP = (function () {
         console.warn('[SENTINAL] PIP provider failed', provider.id, err.message);
       }
     }
-    const err = new Error('The assistant could not reach any provider. ' + (lastErr ? lastErr.message : ''));
-    err.kind = 'exhausted';
+    if (lastErr && lastErr.friendly) {
+      const busy = new Error(lastErr.friendly);
+      busy.kind = 'busy';
+      throw busy;
+    }
+    const err = new Error('The assistant is busy right now. Try again in about a minute.');
+    err.kind = 'busy';
     throw err;
   }
 
@@ -417,8 +424,9 @@ const PIP = (function () {
       updateStatus();
     } catch (err) {
       typingEl.remove();
+      const soft = err.kind === 'busy' || err.kind === 'cooldown' || err.kind === 'rate' || err.kind === 'exhausted';
       const hint = err.kind === 'nokey' ? '' : '<div style="margin-top:8px"><button class="btn btn--sm" data-retry>Try again</button></div>';
-      const el = bubble('pip', UI.esc(err.message) + hint, { error: true });
+      const el = bubble('pip', UI.esc(err.message) + hint, { error: !soft });
       const retry = el.querySelector('[data-retry]');
       if (retry) retry.addEventListener('click', function () { el.remove(); send(content); });
       updateStatus();

@@ -7,9 +7,9 @@ A community hazard reporting and risk intelligence platform, built as a static s
 
 ---
 
-## Demo accounts
+## Accounts
 
-The sign-in is a client-side gate for the demonstration (only salted SHA-256 hashes are in the source). Two roles:
+Accounts are created from `signup.html` (name, email, username, password + confirmation) or with the two accounts below. Passwords are stored as PBKDF2-SHA-256 hashes with a per-account random salt, in the local SQLite database — never in plain text, never in the source. Two roles:
 
 | Role | Username | Password | Can do |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ The sign-in is a client-side gate for the demonstration (only salted SHA-256 has
 
 Sign in at `/login.html`. Credentials are deliberately **not** printed anywhere on the site itself.
 
-> This is not production authentication. Anyone can read the browser's storage. It exists so the demo has two roles, and it says so on the sign-in screen.
+> Accounts live on the device that created them: a new account works after a reload, and it is not shared with another browser. Two accounts ship with a fresh database (documented above) so the district desk is usable immediately.
 
 ---
 
