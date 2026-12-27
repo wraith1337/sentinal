@@ -48,6 +48,7 @@
 
     UI.setBusy(btn, true, 'Signing in…');
     try {
+      await DB.init();
       await Auth.signIn(username, password);
       location.replace(next || 'dashboard.html');
     } catch (err) {
@@ -56,6 +57,12 @@
       alertBox.textContent = err.message || 'Sign-in failed.';
       document.getElementById('password').select();
     }
+  });
+
+  // Prepare the local account store before the first attempt.
+  DB.init().catch(function (err) {
+    alertBox.style.display = 'flex';
+    alertBox.textContent = 'The account store could not be opened: ' + err.message;
   });
 
   document.getElementById('username').focus();
