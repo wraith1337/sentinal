@@ -600,7 +600,23 @@ table.data a:hover { color: var(--accent); }
   max-width: min(430px, calc(100vw - 36px));
 }
 .nova[hidden] { display: none; }
-.nova__avatar { flex: 0 0 46px; cursor: pointer; }
+.nova__avatar {
+  flex: 0 0 46px; width: 46px; height: 46px; padding: 0; border-radius: 50%;
+  background: var(--surface-2); border: 1px solid var(--line-strong);
+  display: grid; place-items: center; cursor: pointer; position: relative;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.nova__avatar:hover { border-color: var(--accent-line); }
+.nova__dot {
+  position: absolute; top: 2px; right: 2px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg); box-sizing: content-box;
+}
+.nova__close {
+  margin-left: auto; background: none; border: 0; color: var(--faint);
+  font-size: 15px; line-height: 1; cursor: pointer; padding: 0 2px;
+}
+.nova__title { display: flex; align-items: center; gap: 8px; }
+.nova__bubble[hidden] { display: none; }
 .nova__bubble {
   background: var(--surface-2); border: 1px solid var(--line-strong);
   border-radius: var(--r); padding: 11px 12px; box-shadow: var(--shadow);

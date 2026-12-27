@@ -51,8 +51,12 @@ const Nova = (function () {
 
     const el = document.createElement('div');
     el.className = 'nova';
-    el.innerHTML = '<div class="nova__avatar" role="img" aria-label="NOVA, the tutorial guide">' + AVATAR + '</div>' +
-      '<div class="nova__bubble"><div class="nova__title">NOVA · guide</div><div id="novaText"></div>' +
+    el.id = 'novaRoot';
+    el.innerHTML =
+      '<button class="nova__avatar" id="novaToggle" aria-label="Open the guided tour" aria-expanded="false" title="Guided tour">' + AVATAR + '<span class="nova__dot"></span></button>' +
+      '<div class="nova__bubble" id="novaBubble" hidden><div class="nova__title">NOVA · guide' +
+      '<button class="nova__close" id="novaClose" aria-label="Close the guide">×</button></div>' +
+      '<div id="novaText"></div>' +
       '<div class="nova__actions"><span id="novaAction"></span>' +
       '<button class="btn btn--ghost btn--sm" id="novaSkip">Skip tour</button>' +
       '<span class="nova__step" id="novaStep"></span></div></div>';
@@ -78,14 +82,30 @@ const Nova = (function () {
       host.appendChild(btn);
     }
 
+    const bubble = el.querySelector('#novaBubble');
+    const toggle = el.querySelector('#novaToggle');
+
+    function setOpen(open) {
+      bubble.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) paint();
+    }
+
+    toggle.addEventListener('click', function () { setOpen(bubble.hidden); });
+    el.querySelector('#novaClose').addEventListener('click', function () { setOpen(false); });
     el.querySelector('#novaSkip').addEventListener('click', function () {
       save({ dismissed: true });
       el.remove();
     });
-    el.querySelector('.nova__avatar').addEventListener('click', function () { el.remove(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !bubble.hidden) setOpen(false);
+    });
+    // Keep the guide out of the way of the assistant panel.
+    document.addEventListener('sentinal:pip-open', function (e) {
+      if (e.detail && e.detail.open) { setOpen(false); el.style.display = 'none'; }
+      else { el.style.display = ''; }
+    });
 
-    paint();
-    setTimeout(function () { if (document.body.contains(el)) el.style.opacity = '1'; }, 700);
   }
 
   function reset() {

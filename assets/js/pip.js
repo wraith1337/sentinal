@@ -334,6 +334,7 @@ const PIP = (function () {
   function setOpen(open) {
     if (!panel) return;
     panel.hidden = !open;
+    document.dispatchEvent(new CustomEvent('sentinal:pip-open', { detail: { open: open } }));
     const fab = document.getElementById('pipFab');
     if (fab) fab.style.display = open ? 'none' : '';
     sessionStorage.setItem(OPEN_KEY, open ? '1' : '0');
