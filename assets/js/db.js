@@ -176,7 +176,16 @@ const DB = (function () {
 
   /* --------------------------------------------------------------------- init */
 
-  async function init() {
+  let initPromise = null;
+
+  function init() {
+    if (ready) return Promise.resolve();
+    if (initPromise) return initPromise;
+    initPromise = doInit();
+    return initPromise;
+  }
+
+  async function doInit() {
     if (ready) return;
     if (typeof initSqlJs !== 'function') {
       throw new Error('The SQLite engine (sql.js) did not load. Check that assets/vendor/sql-wasm.js is present.');
