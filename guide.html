@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SENTINAL — Field guide</title>
+<meta name="theme-color" content="#090d11" />
+<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/sentinal.css" />
+</head>
+<body>
+
+<div class="boot" id="boot">
+  <div class="boot__inner">
+    <div class="boot__bar"><i></i></div>
+    <div style="font-size:11.5px;color:var(--muted)">Loading the field guide…</div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content content--narrow">
+      <div class="page-head">
+        <div>
+          <h1>Field guide</h1>
+          <p>How the scoring works, what each status means, and how to write a report that a crew can act on.</p>
+        </div>
+      </div>
+
+      <section class="card" style="margin-bottom:14px">
+        <div class="card__head"><h2>Writing a report a crew can use</h2></div>
+        <ol style="margin:0;padding-left:18px;color:var(--text-2);font-size:13px;line-height:1.7">
+          <li><strong style="color:var(--text)">Pick the closest category.</strong> It sets the department and the baseline weight, so a wrong category routes the report to the wrong desk.</li>
+          <li><strong style="color:var(--text)">Be honest with severity.</strong> Severity 5 is "immediate risk to life". Using it for a cosmetic defect trains the queue to ignore it.</li>
+          <li><strong style="color:var(--text)">Describe size, position and who is exposed.</strong> "1.5 m cave-in in the left lane, two-wheelers swerving" beats "bad road".</li>
+          <li><strong style="color:var(--text)">Drop a pin.</strong> Address text alone is not enough in dense areas; the map pin drives the cluster-density part of the score.</li>
+          <li><strong style="color:var(--text)">Add a photo if you can.</strong> It is analysed on your device and never uploaded.</li>
+        </ol>
+      </section>
+
+      <section class="card" style="margin-bottom:14px">
+        <div class="card__head"><h2>Risk model</h2><div class="spacer"></div><span class="pill">deterministic</span></div>
+        <div id="modelBody" style="font-size:13px;color:var(--text-2);line-height:1.7"></div>
+        <hr />
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Band</th><th>Score</th><th>SLA target</th><th>What it means</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge--low"><span class="badge__dot"></span>Low</span></td><td class="mono">0–34</td><td class="mono">120 h</td><td>Standard queue.</td></tr>
+              <tr><td><span class="badge badge--moderate"><span class="badge__dot"></span>Moderate</span></td><td class="mono">35–59</td><td class="mono">48 h</td><td>Could injure someone if left.</td></tr>
+              <tr><td><span class="badge badge--high"><span class="badge__dot"></span>High</span></td><td class="mono">60–79</td><td class="mono">12 h</td><td>Site visit today.</td></tr>
+              <tr><td><span class="badge badge--critical"><span class="badge__dot"></span>Critical</span></td><td class="mono">80–100</td><td class="mono">4 h</td><td>Protect the site now, repair next.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:14px">
+        <div class="card__head"><h2>Statuses</h2></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Status</th><th>Meaning</th><th>Who moves it</th></tr></thead>
+            <tbody id="statusRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:14px">
+        <div class="card__head"><h2>Categories and departments</h2></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Category</th><th>Department</th><th>Baseline weight</th></tr></thead>
+            <tbody id="catRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:14px">
+        <div class="card__head"><h2>PIP, the assistant</h2></div>
+        <p style="font-size:13px;line-height:1.7;color:var(--text-2)">PIP is a real language model called from your browser, with a system prompt that gives it the live statistics and the risk model above. It rotates through a pool of free-tier keys, so one exhausted key does not stop the demo.</p>
+        <p style="font-size:13px;line-height:1.7;color:var(--text-2)">What it will not do: claim that SENTINAL contacted an authority, invent numbers that are not in the database, or replace emergency services. If you describe something happening right now, it will tell you to call your local emergency number.</p>
+        <button class="btn btn--primary btn--sm" id="pipBtn">Open PIP</button>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2>Data and privacy</h2></div>
+        <ul style="margin:0;padding-left:18px;color:var(--text-2);font-size:13px;line-height:1.7">
+          <li>Reports are stored as a SQLite database inside this browser (IndexedDB). They do not sync.</li>
+          <li>Clearing site data deletes every report in this browser.</li>
+          <li>Photos are analysed locally and only a small thumbnail plus numeric metrics are stored.</li>
+          <li>The only outbound traffic is to the OpenStreetMap tile servers and the AI providers when you talk to PIP.</li>
+          <li>SENTINAL does not contact any authority, dispatch system or emergency service.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+
+<nav class="mobile-bar" id="mobilebar"></nav>
+<div class="toasts" id="toasts"></div>
+
+<script src="assets/vendor/sql-wasm.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/risk.js"></script>
+<script src="assets/js/vision.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/reports.js"></script>
+<script src="assets/js/pip.js"></script>
+<script src="assets/js/nova.js"></script>
+<script src="assets/js/pages/guide.js"></script>
+</body>
+</html>

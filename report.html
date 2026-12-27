@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SENTINAL — File a hazard report</title>
+<meta name="theme-color" content="#090d11" />
+<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/vendor/leaflet.css" />
+<link rel="stylesheet" href="assets/css/sentinal.css" />
+</head>
+<body>
+
+<div class="boot" id="boot">
+  <div class="boot__inner">
+    <div class="boot__bar"><i></i></div>
+    <div style="font-size:11.5px;color:var(--muted)">Starting the local database…</div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>File a hazard report</h1>
+          <p>The risk engine scores the report as you type. Nothing is saved until you submit, and nothing is sent to any authority.</p>
+        </div>
+      </div>
+
+      <div class="grid grid--sidebar">
+        <form class="card" id="reportForm" novalidate>
+          <div class="row">
+            <div class="field" id="catField">
+              <label class="field__label" for="category">Hazard category <span class="req">*</span></label>
+              <select class="select" id="category"></select>
+              <div class="field__error"></div>
+            </div>
+            <div class="field" id="sevField">
+              <label class="field__label" for="severity">Severity <span class="req">*</span></label>
+              <div class="segmented" id="severity" role="group" aria-label="Severity 1 to 5">
+                <button type="button" data-sev="1">1</button>
+                <button type="button" data-sev="2">2</button>
+                <button type="button" data-sev="3" aria-pressed="true">3</button>
+                <button type="button" data-sev="4">4</button>
+                <button type="button" data-sev="5">5</button>
+              </div>
+              <div class="field__hint" id="sevHint">3 — Moderate: could injure someone if left</div>
+              <div class="field__error"></div>
+            </div>
+          </div>
+
+          <div class="field" id="addrField">
+            <label class="field__label" for="address">Location <span class="req">*</span></label>
+            <input class="input" id="address" placeholder="Street, landmark or nearest junction" autocomplete="street-address" />
+            <div class="field__hint">Be specific: a crew needs to find this without calling you.</div>
+            <div class="field__error"></div>
+          </div>
+
+          <div class="field" id="mapField">
+            <label class="field__label">Pin the location on the map</label>
+            <div class="map-shell" style="margin-bottom:6px">
+              <div id="pickmap"></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <button type="button" class="btn btn--sm" id="geoBtn">Use my location</button>
+              <span class="mono" id="coordLabel" style="font-size:11px;color:var(--muted)">no coordinates selected</span>
+            </div>
+            <div class="field__hint">Click the map to drop a pin, or drag the pin to correct it.</div>
+            <div class="field__error"></div>
+          </div>
+
+          <div class="field" id="descField">
+            <label class="field__label" for="description">What is the hazard? <span class="req">*</span></label>
+            <textarea class="textarea" id="description" placeholder="What is it, how big is it, who is at risk, how long has it been there?"></textarea>
+            <div class="field__hint"><span id="descCount">0</span> characters — 25 minimum. Words like "live wire", "school" or "again" raise the score.</div>
+            <div class="field__error"></div>
+          </div>
+
+          <div class="field" id="photoField">
+            <label class="field__label" for="photo">Photo (optional)</label>
+            <input class="input" type="file" id="photo" accept="image/*" style="padding:6px" />
+            <div class="field__hint">Analysed on this device: brightness, contrast, edge density and dominant colour. The image is never uploaded.</div>
+            <div id="photoResult" style="margin-top:8px"></div>
+            <div class="field__error"></div>
+          </div>
+
+          <div class="row">
+            <div class="field" id="nameField">
+              <label class="field__label" for="reporter">Your name <span class="req">*</span></label>
+              <input class="input" id="reporter" autocomplete="name" />
+              <div class="field__error"></div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="contact">Contact (optional)</label>
+              <input class="input" id="contact" placeholder="Phone or email, for the crew" autocomplete="tel" />
+              <div class="field__hint">Stored locally with the report.</div>
+            </div>
+          </div>
+
+          <div class="check" style="margin:6px 0 16px">
+            <input type="checkbox" id="confirm" />
+            <label for="confirm" style="cursor:pointer">I understand this report is stored in this browser only and is <strong>not</strong> sent to any authority or emergency service.</label>
+          </div>
+          <div class="field__error" id="confirmError" style="margin:-10px 0 12px"></div>
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn--primary" type="submit" id="submitBtn">Submit report</button>
+            <button class="btn" type="reset" id="resetBtn">Clear form</button>
+            <span class="muted" style="font-size:11.5px;margin-left:auto">Fields marked <span style="color:var(--crit)">*</span> are required</span>
+          </div>
+        </form>
+
+        <aside style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <section class="card">
+            <div class="card__head"><h2>Live risk preview</h2><div class="spacer"></div><span class="pill">updates as you type</span></div>
+            <div class="gauge" style="margin-bottom:14px">
+              <div class="gauge__num" id="gaugeNum">—</div>
+              <div class="gauge__scale">
+                <div class="gauge__track"><div class="gauge__needle" id="gaugeNeedle" style="left:0%"></div></div>
+                <div class="gauge__labels"><span>Low</span><span>Moderate</span><span>High</span><span>Critical</span></div>
+              </div>
+            </div>
+            <div id="previewBand" style="margin-bottom:10px"></div>
+            <div class="kv" style="margin-bottom:12px">
+              <dt>Department</dt><dd id="previewDept">—</dd>
+              <dt>SLA target</dt><dd id="previewSla">—</dd>
+              <dt>Nearby reports</dt><dd id="previewNearby">0 within 400 m</dd>
+            </div>
+            <div id="previewFactors" class="factors"></div>
+          </section>
+
+          <section class="card">
+            <div class="card__head"><h2>What happens on submit</h2></div>
+            <ol style="margin:0;padding-left:18px;font-size:12.5px;color:var(--text-2);display:flex;flex-direction:column;gap:7px">
+              <li>The report is written to the SQLite database in this browser.</li>
+              <li>Its risk score, band, department and SLA are stored with it.</li>
+              <li>It appears on the hazard map, the resolution tracker and the analytics.</li>
+              <li>You get a reference like <span class="mono">SENT-2026-0019</span> to follow it.</li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<nav class="mobile-bar" id="mobilebar"></nav>
+<div class="toasts" id="toasts"></div>
+
+<script src="assets/vendor/sql-wasm.js"></script>
+<script src="assets/vendor/leaflet.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/risk.js"></script>
+<script src="assets/js/vision.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/reports.js"></script>
+<script src="assets/js/mapview.js"></script>
+<script src="assets/js/pip.js"></script>
+<script src="assets/js/nova.js"></script>
+<script src="assets/js/pages/report.js"></script>
+</body>
+</html>

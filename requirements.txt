@@ -1,0 +1,15 @@
+# SENTINAL has no Python dependencies.
+#
+# It is a static site: HTML, CSS, JavaScript and two vendored libraries
+# (sql.js for SQLite-in-the-browser, Leaflet for the map) that ship inside
+# assets/vendor/. Nothing needs to be installed.
+#
+# To run it locally you only need a static file server, because sql.js loads
+# its WebAssembly module over HTTP:
+#
+#     python3 -m http.server 8000
+#
+# then open http://localhost:8000
+#
+# Optional alternatives: `npx serve .`, `php -S localhost:8000`, or any other
+# static server. There is no build step.

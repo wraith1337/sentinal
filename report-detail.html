@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SENTINAL — Report</title>
+<meta name="theme-color" content="#090d11" />
+<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/vendor/leaflet.css" />
+<link rel="stylesheet" href="assets/css/sentinal.css" />
+</head>
+<body>
+
+<div class="boot" id="boot">
+  <div class="boot__inner">
+    <div class="boot__bar"><i></i></div>
+    <div style="font-size:11.5px;color:var(--muted)">Opening the report…</div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div id="detailRoot">
+        <div class="skeleton skeleton--line" style="width:30%;height:18px"></div>
+        <div class="skeleton skeleton--tile" style="margin-top:14px"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<nav class="mobile-bar" id="mobilebar"></nav>
+<div class="toasts" id="toasts"></div>
+
+<script src="assets/vendor/sql-wasm.js"></script>
+<script src="assets/vendor/leaflet.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/risk.js"></script>
+<script src="assets/js/vision.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/reports.js"></script>
+<script src="assets/js/mapview.js"></script>
+<script src="assets/js/pip.js"></script>
+<script src="assets/js/nova.js"></script>
+<script src="assets/js/pages/detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SENTINAL — Overview</title>
+<meta name="theme-color" content="#090d11" />
+<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/sentinal.css" />
+</head>
+<body>
+
+<div class="boot" id="boot">
+  <div class="boot__inner">
+    <div class="brand" style="padding:0">
+      <svg class="brand__mark" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.5 20.5 6v6.2c0 4.9-3.5 8.6-8.5 9.8-5-1.2-8.5-4.9-8.5-9.8V6L12 2.5z" stroke="#2d7ff9" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M8.4 12.2l2.6 2.6 4.8-5" stroke="#e7eef5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><span class="brand__name">SENTINAL</span></span>
+    </div>
+    <div class="boot__bar"><i></i></div>
+    <div style="font-size:11.5px;color:var(--muted)">Starting the local database…</div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>District overview</h1>
+          <p>Live from the local SQLite database. Every number on this page is a query, not a placeholder.</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--sm" id="refreshBtn">Refresh</button>
+          <a class="btn btn--primary btn--sm" href="report.html">File a report</a>
+        </div>
+      </div>
+
+      <div class="grid grid--stats" id="statRow">
+        <div class="skeleton skeleton--tile"></div>
+        <div class="skeleton skeleton--tile"></div>
+        <div class="skeleton skeleton--tile"></div>
+        <div class="skeleton skeleton--tile"></div>
+        <div class="skeleton skeleton--tile"></div>
+      </div>
+
+      <div class="grid grid--sidebar" style="margin-top:14px">
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <section class="card">
+            <div class="card__head">
+              <h2>Reports filed</h2>
+              <span class="muted">last 14 days</span>
+              <div class="spacer"></div>
+              <div class="segmented" id="trendRange" role="group" aria-label="Trend range">
+                <button data-days="7" aria-pressed="false">7d</button>
+                <button data-days="14" aria-pressed="true">14d</button>
+                <button data-days="30" aria-pressed="false">30d</button>
+              </div>
+            </div>
+            <div id="trend"></div>
+          </section>
+
+          <section class="card">
+            <div class="card__head">
+              <h2>Open hazards by category</h2>
+              <div class="spacer"></div>
+              <a class="btn btn--ghost btn--sm" href="analytics.html">Analytics</a>
+            </div>
+            <div id="catBars"></div>
+          </section>
+
+          <section class="card card--flush">
+            <div class="card__head" style="padding:14px 16px 12px;margin:0">
+              <h2>Latest reports</h2>
+              <div class="spacer"></div>
+              <a class="btn btn--ghost btn--sm" href="tracker.html">Open tracker</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data" id="recentTable">
+                <thead>
+                  <tr><th>Ref</th><th>Hazard</th><th>Risk</th><th>Status</th><th>Filed</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <section class="card">
+            <div class="card__head"><h2>Risk mix</h2><span class="muted">all reports</span></div>
+            <div id="riskDonut"></div>
+          </section>
+
+          <section class="card">
+            <div class="card__head"><h2>SLA watch</h2><span class="muted">open, earliest due</span></div>
+            <div id="slaList"></div>
+          </section>
+
+          <section class="card">
+            <div class="card__head"><h2>Hotspots</h2><span class="muted">open reports</span></div>
+            <div id="hotspots"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<nav class="mobile-bar" id="mobilebar"></nav>
+<div class="toasts" id="toasts"></div>
+
+<script src="assets/vendor/sql-wasm.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/risk.js"></script>
+<script src="assets/js/vision.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/reports.js"></script>
+<script src="assets/js/pip.js"></script>
+<script src="assets/js/nova.js"></script>
+<script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

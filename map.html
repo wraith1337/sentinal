@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SENTINAL — Hazard map</title>
+<meta name="theme-color" content="#090d11" />
+<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/vendor/leaflet.css" />
+<link rel="stylesheet" href="assets/css/sentinal.css" />
+</head>
+<body>
+
+<div class="boot" id="boot">
+  <div class="boot__inner">
+    <div class="boot__bar"><i></i></div>
+    <div style="font-size:11.5px;color:var(--muted)">Starting the local database…</div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Hazard map</h1>
+          <p>Every report with coordinates, coloured by risk band. Filter it down, then click a pin.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--primary btn--sm" href="report.html">File a report</a>
+        </div>
+      </div>
+
+      <div class="card" style="padding:10px 12px;margin-bottom:12px">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <select class="select" id="fCategory" style="width:auto;min-width:150px"></select>
+          <select class="select" id="fStatus" style="width:auto;min-width:130px">
+            <option value="">Any status</option>
+          </select>
+          <select class="select" id="fBand" style="width:auto;min-width:130px">
+            <option value="">Any risk band</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="moderate">Moderate</option>
+            <option value="low">Low</option>
+          </select>
+          <input class="input" id="fSearch" placeholder="Search address or reference" style="width:auto;flex:1;min-width:180px" />
+          <button class="btn btn--sm" id="fReset">Reset</button>
+          <span class="pill" id="mapCount">—</span>
+        </div>
+      </div>
+
+      <div class="grid grid--sidebar">
+        <div class="map-shell map-shell--tall">
+          <div id="map"></div>
+          <div class="map-legend">
+            <div class="map-legend__row"><span class="map-legend__swatch" style="background:#2ea36f"></span>Low risk</div>
+            <div class="map-legend__row"><span class="map-legend__swatch" style="background:#cf9b2f"></span>Moderate</div>
+            <div class="map-legend__row"><span class="map-legend__swatch" style="background:#d9722b"></span>High</div>
+            <div class="map-legend__row"><span class="map-legend__swatch" style="background:#d8443f"></span>Critical</div>
+          </div>
+        </div>
+
+        <section class="card card--flush" style="max-height:calc(100vh - 210px);display:flex;flex-direction:column">
+          <div class="card__head" style="padding:12px 14px 10px;margin:0">
+            <h2>Reports in view</h2>
+            <div class="spacer"></div>
+            <span class="muted" id="listCount">—</span>
+          </div>
+          <div id="mapList" style="overflow-y:auto;padding:0 14px 14px"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<nav class="mobile-bar" id="mobilebar"></nav>
+<div class="toasts" id="toasts"></div>
+
+<script src="assets/vendor/sql-wasm.js"></script>
+<script src="assets/vendor/leaflet.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/risk.js"></script>
+<script src="assets/js/vision.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/reports.js"></script>
+<script src="assets/js/mapview.js"></script>
+<script src="assets/js/pip.js"></script>
+<script src="assets/js/nova.js"></script>
+<script src="assets/js/pages/map.js"></script>
+</body>
+</html>

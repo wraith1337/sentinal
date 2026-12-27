@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SENTINAL — community hazard reporting and risk intelligence</title>
+<meta name="description" content="SENTINAL is a browser-based hazard reporting platform: structured reports, an explainable risk score, a live hazard map, a resolution tracker and analytics." />
+<meta name="theme-color" content="#090d11" />
+<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/sentinal.css" />
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="index.html" style="padding:0">
+    <svg class="brand__mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2.5 20.5 6v6.2c0 4.9-3.5 8.6-8.5 9.8-5-1.2-8.5-4.9-8.5-9.8V6L12 2.5z" stroke="#2d7ff9" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M8.4 12.2l2.6 2.6 4.8-5" stroke="#e7eef5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span><span class="brand__name">SENTINAL</span><span class="brand__sub">Safety intelligence</span></span>
+  </a>
+  <div class="site-nav__links">
+    <a href="#capabilities">Capabilities</a>
+    <a href="#how">How it works</a>
+    <a href="#limits">Limits</a>
+    <a href="https://github.com/wraith1337/sentinal" target="_blank" rel="noopener">Source</a>
+  </div>
+  <div class="site-nav__right">
+    <a class="btn btn--primary" href="login.html">Open the demo</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero__inner">
+    <div>
+      <div class="eyebrow">Community hazard intelligence</div>
+      <h1>Report a hazard.<br />See the risk.<br /><em>Follow it to a fix.</em></h1>
+      <p class="lead">SENTINAL turns a photo and a sentence into a scored, routed, trackable safety record — with a live map, a resolution tracker and an assistant that reads the same database you do.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="login.html">Open the demo</a>
+        <a class="btn" href="#how">How it works</a>
+      </div>
+      <div class="hero__note">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        Demonstration build — every report stays in your browser, and SENTINAL never contacts an authority.
+      </div>
+    </div>
+
+    <div class="preview" aria-label="Interface preview">
+      <div class="preview__bar">
+        <span class="preview__dot"></span><span class="preview__dot"></span><span class="preview__dot"></span>
+        <span class="preview__url">sentinal / overview</span>
+      </div>
+      <div class="preview__body">
+        <div class="preview__row">
+          <div class="preview__tile"><span>Open hazards</span><b>14</b></div>
+          <div class="preview__tile"><span>High &amp; critical</span><b>7</b></div>
+          <div class="preview__tile"><span>Past SLA</span><b>3</b></div>
+          <div class="preview__tile"><span>Median fix</span><b>21h</b></div>
+        </div>
+        <div class="preview__graph">
+          <svg viewBox="0 0 320 68" width="100%" height="68" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(45,127,249,.35)"/><stop offset="100%" stop-color="rgba(45,127,249,0)"/></linearGradient></defs>
+            <path d="M0 52 L40 44 L80 48 L120 30 L160 34 L200 20 L240 26 L280 12 L320 16 L320 68 L0 68 Z" fill="url(#pg)"/>
+            <path d="M0 52 L40 44 L80 48 L120 30 L160 34 L200 20 L240 26 L280 12 L320 16" fill="none" stroke="#2d7ff9" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="preview__tile"><span>Road &amp; traffic</span><b style="font-size:13px">Pothole cluster · 82</b></div>
+          <div class="preview__tile"><span>Electrical</span><b style="font-size:13px">Exposed wire · 91</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="capabilities">
+  <div class="section__inner">
+    <h2>Everything a safety desk needs, in one browser tab</h2>
+    <p class="section__lead">Six working modules, no server to run. The database is real SQLite compiled to WebAssembly and saved to your browser.</p>
+    <div class="features">
+      <div class="feature">
+        <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V4M4 4h9l-1.5 4L13 12H4"/></svg>
+        <h3>Structured reporting</h3>
+        <p>Category, severity, location picked on a map, description and a photo. Validation before anything is saved.</p>
+      </div>
+      <div class="feature">
+        <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 3 4-6"/></svg>
+        <h3>Explainable risk scoring</h3>
+        <p>Every score lists its factors — category weight, severity, time of day, wording, nearby reports, photo analysis — with the number each one contributed.</p>
+      </div>
+      <div class="feature">
+        <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2z"/><path d="M9 3v16M15 5v16"/></svg>
+        <h3>Interactive hazard map</h3>
+        <p>Every geolocated report on OpenStreetMap tiles, filtered by category, status and risk band.</p>
+      </div>
+      <div class="feature">
+        <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <h3>Resolution tracker</h3>
+        <p>A board from reported to resolved, with an audit trail on every status change and an SLA clock per report.</p>
+      </div>
+      <div class="feature">
+        <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <h3>Analytics that update</h3>
+        <p>Volume, risk mix, category load, resolution times and hotspots — recalculated from SQL on every change.</p>
+      </div>
+      <div class="feature">
+        <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.4-5A8 8 0 1 1 21 12z"/></svg>
+        <h3>PIP, the assistant</h3>
+        <p>A real language model behind a pooled set of free-tier keys, with the live statistics and the risk model in its context.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="section__inner">
+    <h2>How a hazard moves through SENTINAL</h2>
+    <p class="section__lead">The same four steps the resolution tracker uses. Nothing is decorative — each step writes to the database.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step__n">01 / DETECT</div>
+        <h3>Someone reports it</h3>
+        <p>Category, severity, a pin on the map, a description, optionally a photo. The form refuses incomplete reports.</p>
+      </div>
+      <div class="step">
+        <div class="step__n">02 / ANALYSE</div>
+        <h3>The engine scores it</h3>
+        <p>A deterministic model returns 0–100, a band, an SLA target and a department, with every factor shown.</p>
+      </div>
+      <div class="step">
+        <div class="step__n">03 / RESPOND</div>
+        <h3>The desk triages it</h3>
+        <p>Control room moves the report to triaged and in progress, leaving a note at each step.</p>
+      </div>
+      <div class="step">
+        <div class="step__n">04 / PROTECT</div>
+        <h3>It is verified and closed</h3>
+        <p>Resolution is recorded with a timestamp, which feeds the median resolution time in analytics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <div class="section__inner">
+    <h2>What this build is, and what it is not</h2>
+    <p class="section__lead">Stated plainly, because a safety tool that overstates itself is worse than useless.</p>
+    <div class="grid grid--3">
+      <div class="card">
+        <h3 style="margin-bottom:6px">A local prototype</h3>
+        <p style="font-size:12.5px;margin:0" class="muted">Reports live in this browser's IndexedDB as a SQLite file. They do not sync between devices and clearing site data removes them.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:6px">Not connected to any authority</h3>
+        <p style="font-size:12.5px;margin:0" class="muted">No report is dispatched to a municipality, police, fire or medical service. In an emergency, contact your local emergency number.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:6px">A demonstration dataset</h3>
+        <p style="font-size:12.5px;margin:0" class="muted">The seeded reports describe a fictional district built around a real map centre so the dashboard, map and analytics have material.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <span>© 2026 SENTINAL · a school project build</span>
+    <a href="https://github.com/wraith1337/sentinal" target="_blank" rel="noopener">Source on GitHub</a>
+    <a href="login.html">Sign in</a>
+    <span style="margin-left:auto" class="mono">DETECT · ANALYSE · RESPOND · PROTECT</span>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+</body>
+</html>
