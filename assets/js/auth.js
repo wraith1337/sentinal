@@ -18,12 +18,12 @@ const Auth = (function () {
     {
       username: 'admin', display: 'Control Room', email: 'control@sentin-al.local', role: 'admin',
       salt: 'fae0c744dc684b0f62bfd7ae565ffef8',
-      hash: 'd4e44658c4714e960519e51068eeb8ae1fd4316562f45619d61e65b45cc573a8'
+      hash: '794efc70945f0857021e225d55c089b7b11025de3ffcdeaccb90606d8f1d6f2e'
     },
     {
       username: 'demo', display: 'Field Reporter', email: 'field@sentin-al.local', role: 'citizen',
       salt: '191287c37bb0399db54a24d273e23d36',
-      hash: 'bc662fa25c40be3eaf9fc8233844dafdaa6b9aec208d5b7dc2a475750744c1bb'
+      hash: '25a08a0f7c021abe81d14c30d476161eeefc619b6f0a7ac5f33363dd5811403d'
     }
   ];
 
@@ -52,11 +52,16 @@ const Auth = (function () {
 
   function ensureAccounts() {
     try {
-      const n = DB.scalar('SELECT COUNT(*) FROM accounts');
-      if (n && n > 0) return;
       SEED_ACCOUNTS.forEach(function (a) {
-        DB.run('INSERT OR IGNORE INTO accounts (username, display_name, email, role, salt, hash, created_at) VALUES (?,?,?,?,?,?,?)',
-          [a.username, a.display, a.email, a.role, a.salt, a.hash, new Date().toISOString()]);
+        const existing = DB.one('SELECT id FROM accounts WHERE lower(username) = ?', [a.username]);
+        if (!existing) {
+          DB.run('INSERT INTO accounts (username, display_name, email, role, salt, hash, created_at) VALUES (?,?,?,?,?,?,?)',
+            [a.username, a.display, a.email, a.role, a.salt, a.hash, new Date().toISOString()]);
+        } else {
+          // Keep the built-in desk accounts on their documented credentials.
+          DB.run('UPDATE accounts SET salt = ?, hash = ?, role = ?, display_name = ? WHERE id = ?',
+            [a.salt, a.hash, a.role, a.display, existing.id]);
+        }
       });
     } catch (err) {
       console.warn('[SENTINAL] could not prepare accounts', err);
