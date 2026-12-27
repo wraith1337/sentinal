@@ -338,7 +338,7 @@ const UI = (function () {
     }).join('');
     el.innerHTML = '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(data.aria || 'Trend chart') + '">' +
       '<defs><linearGradient id="grad-accent" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="rgba(45,127,249,0.35)"/><stop offset="100%" stop-color="rgba(45,127,249,0)"/>' +
+      '<stop offset="0%" stop-color="rgba(46,204,143,0.30)"/><stop offset="100%" stop-color="rgba(46,204,143,0)"/>' +
       '</linearGradient></defs>' + grid +
       '<path d="' + area + '" fill="url(#grad-accent)"/>' +
       '<path class="series" d="' + line + '"/>' + dots + ticks + '</svg>';

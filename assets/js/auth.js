@@ -15,13 +15,13 @@ const Auth = (function () {
   const ACCOUNTS = [
     {
       username: 'admin',
-      hash: 'da937f5e22e62be955024cf90b2df9f8120595285827f2bb81c0b352417940f9',
+      hash: 'b549c3784f22a0a8656c660bb01987535effc183a02f206231d0047cddd7503f',
       display: 'Control Room',
       role: 'admin'
     },
     {
       username: 'demo',
-      hash: 'dee3065ac2b6880bdcd3b4879524ee2597ddead16b37231e924203ad6cae46a2',
+      hash: '54d8e949e17da1e578d4887e601e4a190ccb2dc4f4bdaabe58c96371fbb2ffdd',
       display: 'Field Reporter',
       role: 'citizen'
     }

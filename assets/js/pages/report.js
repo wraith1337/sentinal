@@ -38,7 +38,7 @@
     });
 
     document.getElementById('gaugeNum').textContent = result.score;
-    document.getElementById('gaugeNum').style.color = result.band === 'critical' ? '#f0736e' : result.band === 'high' ? '#ee8f4d' : result.band === 'moderate' ? '#e0b357' : '#58c48f';
+    document.getElementById('gaugeNum').style.color = result.band === 'critical' ? '#ff8a92' : result.band === 'high' ? '#f6a267' : result.band === 'moderate' ? '#edc36b' : '#59dda4';
     document.getElementById('gaugeNeedle').style.left = 'calc(' + result.score + '% - 1px)';
     document.getElementById('previewBand').innerHTML = UI.riskBadge(result.band, result.score) +
       '<span class="muted" style="font-size:11.5px;margin-left:8px">' + UI.esc(Risk.explain(result).split('Target')[0]) + '</span>';

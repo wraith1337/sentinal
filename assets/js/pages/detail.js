@@ -84,7 +84,7 @@
       '<section class="card">' +
       '<div class="card__head"><h2>Risk score</h2><div class="spacer"></div>' + UI.riskBadge(r.risk_band) + '</div>' +
       '<div class="gauge" style="margin-bottom:12px">' +
-      '<div class="gauge__num" style="color:' + (r.risk_band === 'critical' ? '#f0736e' : r.risk_band === 'high' ? '#ee8f4d' : r.risk_band === 'moderate' ? '#e0b357' : '#58c48f') + '">' + Math.round(r.risk_score) + '</div>' +
+      '<div class="gauge__num" style="color:' + (r.risk_band === 'critical' ? '#ff8a92' : r.risk_band === 'high' ? '#f6a267' : r.risk_band === 'moderate' ? '#edc36b' : '#59dda4') + '">' + Math.round(r.risk_score) + '</div>' +
       '<div class="gauge__scale"><div class="gauge__track"><div class="gauge__needle" style="left:calc(' + r.risk_score + '% - 1px)"></div></div>' +
       '<div class="gauge__labels"><span>Low</span><span>Moderate</span><span>High</span><span>Critical</span></div></div>' +
       '</div>' +

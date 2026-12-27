@@ -13,8 +13,8 @@ The sign-in is a client-side gate for the demonstration (only salted SHA-256 has
 
 | Role | Username | Password | Can do |
 | --- | --- | --- | --- |
-| Administrator | `admin` | `sent-admin-2026` | Everything, plus triage, status changes, deletes, exports and database maintenance |
-| Reporter | `demo` | `sent-demo-2026` | File reports, browse the map, follow the tracker, read analytics, talk to PIP |
+| Administrator | `admin` | `admin123` | Everything, plus triage, status changes, deletes, exports and database maintenance |
+| Reporter | `demo` | `demo123` | File reports, browse the map, follow the tracker, read analytics, talk to PIP |
 
 Sign in at `/login.html`. Credentials are deliberately **not** printed anywhere on the site itself.
 

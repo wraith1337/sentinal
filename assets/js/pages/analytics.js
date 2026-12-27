@@ -28,10 +28,10 @@
     });
 
     UI.donut(document.getElementById('riskMix'), [
-      { label: 'Low', value: s.byBand.low || 0, color: '#2ea36f' },
-      { label: 'Moderate', value: s.byBand.moderate || 0, color: '#cf9b2f' },
-      { label: 'High', value: s.byBand.high || 0, color: '#d9722b' },
-      { label: 'Critical', value: s.byBand.critical || 0, color: '#d8443f' }
+      { label: 'Low', value: s.byBand.low || 0, color: '#2ecc8f' },
+      { label: 'Moderate', value: s.byBand.moderate || 0, color: '#e6b64c' },
+      { label: 'High', value: s.byBand.high || 0, color: '#ef8a45' },
+      { label: 'Critical', value: s.byBand.critical || 0, color: '#f0616b' }
     ], { centerLabel: 'reports', aria: 'Risk band distribution' });
 
     UI.barRows(document.getElementById('catBars'), s.byCategory.map(function (c) {
@@ -62,7 +62,7 @@
     const rows = Object.keys(dept).sort(function (a, b) { return dept[b].open - dept[a].open; });
     db.innerHTML = rows.length ? rows.map(function (k) {
       return '<tr><td class="strong">' + UI.esc(k) + '</td><td class="mono">' + dept[k].open + '</td>' +
-        '<td class="mono" style="color:' + (dept[k].overdue ? '#f0736e' : 'inherit') + '">' + dept[k].overdue + '</td></tr>';
+        '<td class="mono" style="color:' + (dept[k].overdue ? '#ff8a92' : 'inherit') + '">' + dept[k].overdue + '</td></tr>';
     }).join('') : '<tr><td colspan="3">' + UI.emptyState('Nothing open', 'The department queue is clear.') + '</td></tr>';
   }
 

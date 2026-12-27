@@ -4,7 +4,7 @@
    ============================================================================= */
 
 const MapView = (function () {
-  const BAND_COLOR = { low: '#2ea36f', moderate: '#cf9b2f', high: '#d9722b', critical: '#d8443f' };
+  const BAND_COLOR = { low: '#2ecc8f', moderate: '#e6b64c', high: '#ef8a45', critical: '#f0616b' };
 
   function base(el, opts) {
     const o = opts || {};

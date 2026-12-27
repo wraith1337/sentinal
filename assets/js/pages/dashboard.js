@@ -49,10 +49,10 @@
     }).join('') || '<tr><td colspan="5">' + UI.emptyState('No reports yet', 'File the first one to start the dataset.', '<a class="btn btn--primary btn--sm" href="report.html">File a report</a>') + '</td></tr>';
 
     UI.donut(document.getElementById('riskDonut'), [
-      { label: 'Low', value: s.byBand.low || 0, color: '#2ea36f' },
-      { label: 'Moderate', value: s.byBand.moderate || 0, color: '#cf9b2f' },
-      { label: 'High', value: s.byBand.high || 0, color: '#d9722b' },
-      { label: 'Critical', value: s.byBand.critical || 0, color: '#d8443f' }
+      { label: 'Low', value: s.byBand.low || 0, color: '#2ecc8f' },
+      { label: 'Moderate', value: s.byBand.moderate || 0, color: '#e6b64c' },
+      { label: 'High', value: s.byBand.high || 0, color: '#ef8a45' },
+      { label: 'Critical', value: s.byBand.critical || 0, color: '#f0616b' }
     ], { centerLabel: 'reports', aria: 'Risk band distribution' });
 
     const open = Reports.list({ openOnly: true, order: 'due_at ASC' }).slice(0, 5);
