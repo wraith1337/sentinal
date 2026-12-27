@@ -240,6 +240,7 @@
           photoName: vision ? vision.fileName : null,
           vision: vision
         });
+        DB.flush();
         UI.setBusy(btn, false);
         UI.refreshOpenBadge();
 

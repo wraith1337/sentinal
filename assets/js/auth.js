@@ -132,6 +132,7 @@ const Auth = (function () {
     const hash = await derive(v.password, salt, v.username);
     DB.run('INSERT INTO accounts (username, display_name, email, role, salt, hash, created_at) VALUES (?,?,?,?,?,?,?)',
       [v.username, v.name, v.email, 'citizen', salt, hash, new Date().toISOString()]);
+    await DB.flush();
 
     const session = {
       username: v.username,
@@ -165,7 +166,8 @@ const Auth = (function () {
   function signOut() {
     sessionStorage.removeItem(SESSION_KEY);
     sessionStorage.removeItem('sentinal.pip.calls');
-    location.replace('login.html');
+    const go = function () { location.replace('login.html'); };
+    if (window.DB && DB.isReady()) DB.flush().then(go, go); else go();
   }
 
   function isAdmin() {
