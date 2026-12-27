@@ -16,7 +16,7 @@
     document.getElementById('statRow').innerHTML =
       tile('Total reports', s.total, 'in the local database') +
       tile('Open', s.open, s.reported + ' awaiting triage', true) +
-      tile('High &amp; critical open', s.criticalOpen, 'of ' + s.open + ' open reports') +
+      tile('High & critical open', s.criticalOpen, 'of ' + s.open + ' open reports') +
       tile('Resolved', s.resolved, s.total ? Math.round((s.resolved / s.total) * 100) + '% of all reports' : '—') +
       tile('Median resolution', s.medianResolution ? UI.fmtHours(s.medianResolution) : '—', s.overdue + ' past SLA');
 

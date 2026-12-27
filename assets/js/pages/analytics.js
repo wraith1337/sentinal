@@ -18,7 +18,7 @@
       kpi('Open now', s.open, s.overdue + ' past SLA', true) +
       kpi('Resolved', s.resolved, resolvedPct + '% of all reports') +
       kpi('Median resolution', s.medianResolution ? UI.fmtHours(s.medianResolution) : '—', 'across resolved reports') +
-      kpi('High &amp; critical open', s.criticalOpen, 'needs a site visit today');
+      kpi('High & critical open', s.criticalOpen, 'needs a site visit today');
 
     UI.lineChart(document.getElementById('volume'), {
       labels: s.series.labels,

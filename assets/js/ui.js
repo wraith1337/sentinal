@@ -217,7 +217,7 @@ const UI = (function () {
         '<div class="who__meta"><div class="who__name">' + esc(session ? session.display : 'Signed out') + '</div>' +
         '<div class="who__role">' + esc(session ? session.role : '') + '</div></div></div>' +
         '<button class="btn btn--ghost btn--block" id="signOut" style="justify-content:flex-start;margin-top:6px">' + icon('logout') + 'Sign out</button>' +
-        '<div style="font-size:10.5px;color:var(--faint);padding:8px 4px 0">v' + esc(CFG.version) + ' · local SQLite build</div>' +
+        '<div style="font-size:10.5px;color:var(--faint);padding:8px 4px 0">v' + esc(CFG.version) + '</div>' +
         '</div>';
       const so = document.getElementById('signOut');
       if (so) so.addEventListener('click', Auth.signOut);
