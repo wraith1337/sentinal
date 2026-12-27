@@ -60,7 +60,14 @@ const Nova = (function () {
       '<div class="nova__actions"><span id="novaAction"></span>' +
       '<button class="btn btn--ghost btn--sm" id="novaSkip">Skip tour</button>' +
       '<span class="nova__step" id="novaStep"></span></div></div>';
-    document.body.appendChild(el);
+    // Dock the guide into the top bar so it never sits on top of content.
+    const bar = document.querySelector('.topbar__right');
+    if (bar) {
+      el.classList.add('nova--bar');
+      bar.insertBefore(el, bar.firstChild);
+    } else {
+      document.body.appendChild(el);
+    }
 
     function paint() {
       const step = list[index];

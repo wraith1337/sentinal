@@ -610,6 +610,13 @@ table.data a:hover { color: var(--accent); }
   display: flex; align-items: flex-end; gap: 10px;
   max-width: min(430px, calc(100vw - 36px));
 }
+/* Docked in the top bar: a small control, and a popover only when opened. */
+.nova--bar { position: relative; left: auto; bottom: auto; max-width: none; align-items: flex-start; }
+.nova--bar .nova__avatar { width: 28px; height: 28px; flex: 0 0 28px; box-shadow: none; }
+.nova--bar .nova__avatar svg { width: 22px; height: 22px; }
+.nova--bar .nova__bubble {
+  position: absolute; top: 40px; right: 0; width: min(340px, calc(100vw - 32px)); z-index: 265;
+}
 .nova[hidden] { display: none; }
 .nova__avatar {
   flex: 0 0 46px; width: 46px; height: 46px; padding: 0; border-radius: 50%;
@@ -762,7 +769,8 @@ table.data a:hover { color: var(--accent); }
   .mobile-bar .nav__icon { width: 17px; height: 17px; }
   .stat__value { font-size: 22px; }
   .nova { left: 12px; right: 12px; bottom: 128px; max-width: none; }
-  .nova__avatar { flex: 0 0 38px; }
+  .nova--bar { left: auto; right: auto; bottom: auto; }
+  .nova--bar .nova__bubble { top: 36px; right: -8px; }
   .pip-fab { right: 12px; bottom: 66px; }
   .pip-panel {
     right: 0; left: 0; top: 0; bottom: 0; width: auto;
