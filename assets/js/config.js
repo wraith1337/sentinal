@@ -90,7 +90,48 @@ const CFG = {
    `model` can be a single id or a comma-separated fallback list.
    --------------------------------------------------------------------------- */
 CFG.ai.providers = [
-  // Filled at deploy time — see README "AI provider pool".
+  {
+    id: 'or-1-nemotron-lightning', label: 'OpenRouter', kind: 'openai',
+    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
+    model: 'nvidia/nemotron-3.5-lightning:free',
+    key: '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',
+    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
+  },
+  {
+    id: 'or-2-flint', label: 'OpenRouter', kind: 'openai',
+    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
+    model: 'recursive/flint-v1.1:free',
+    key: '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',
+    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
+  },
+  {
+    id: 'or-3-particle', label: 'OpenRouter', kind: 'openai',
+    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
+    model: 'particle-ai/particle-1:free',
+    key: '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',
+    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
+  },
+  {
+    id: 'or-4-nemotron-ultra', label: 'OpenRouter', kind: 'openai',
+    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
+    model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+    key: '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',
+    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
+  },
+  {
+    id: 'or-5-glm', label: 'OpenRouter', kind: 'openai',
+    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
+    model: 'z-ai/glm-5.3:free',
+    key: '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',
+    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
+  },
+  {
+    id: 'or-6-gemma', label: 'OpenRouter', kind: 'openai',
+    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
+    model: 'google/gemma-4-31b-it:free',
+    key: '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',
+    headers: { 'HTTP-Referer': 'https://wraith1337.github.io/sentinal/', 'X-Title': 'SENTINAL' }
+  }
 ];
 
 window.CFG = CFG;
